@@ -7,9 +7,36 @@
  * Date        : 11 December 2026
   *****************************************************************************/
 
+
+
+
+#ifndef HEADER_H
+#define HEADER_H
+
 #pragma warning(disable:4996)
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include <ctype.h>
 #include <stdbool.h>
+
+typedef struct Parcel
+{
+	char* country;
+	int weight;
+	float  valuation;
+
+	// for bst
+	struct Parcel* left;
+	struct Parcel* right;
+} Parcel;
+
+void printMenu();
+
+#define HASHTABLE_SIZE 127
+
+Parcel* hashTable[HASHTABLE_SIZE];
+
+unsigned long createHash(unsigned char* str);
+
+#endif
