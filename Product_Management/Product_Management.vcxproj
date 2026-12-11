@@ -139,6 +139,8 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="bst.c" />
+    <ClCompile Include="hash-based.c" />
     <ClCompile Include="main.c" />
   </ItemGroup>
   <ItemGroup>
