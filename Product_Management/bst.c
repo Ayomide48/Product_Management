@@ -10,13 +10,85 @@
 #include "header.h"
 
 
-void printMenu() {
-	printf("-----------------Welcome-----------------\n"
-		"Choose One option (1-6):\n"
-		"1. Enter country name and display all the parcels details:\n"
-		"2. Enter country and weight pair:\n"
-		" 3. Display the total parcel load and valuation for the country:\n"
-		"4. Enter the country name and display cheapest and most expensive parcel’s details\n"
-		"5. Enter the country name and display lightest and heaviest parcel for the country\n"
-		"6. Exit the application.");
+  /******************************************************************************
+	* Function    :InitializeNode
+	* Description : initializes the node with the given values
+	* Parameters  : char* country, int weight, int valuation
+	*
+	* Returns     : newNode
+   *****************************************************************************/
+InitializeNode(char* country, int weight, int valuation) {
+	struct Parcel* newNode = malloc(sizeof(struct Parcel));
+
+	if (newNode == NULL) {
+		printf("No Memory!");
+		exit(EXIT_FAILURE);
+	}
+	//dynamically allocating the name field
+	newNode->country = malloc(strlen(country) + 1);
+
+
+	if ((newNode->country == NULL))
+	{
+		printf("Memory allocation failed\n");
+		free(newNode);
+		return NULL;
+	}
+
+	strcpy(newNode->country, country);
+	newNode->weight = weight;
+	newNode->valuation = valuation;
+	newNode->left = NULL;
+	newNode->right = NULL;
+	return newNode;
+}
+
+/******************************************************************************
+  * Function    :insertNode
+  * Description : inserts node in the bst based on weight
+  * Parameters  :
+  *
+  * Returns     :
+ *****************************************************************************/
+Parcel* insertNode(Parcel* root, Parcel* newNode) {
+    if (root == NULL) { // This means your tree is empty, create a new node and treat it as root
+        return newNode;
+    }
+
+	//Check if you should insert the node to the left or right of the current node based on weight
+    if (newNode->weight < root->weight) {
+        root->left = insert(root->left, newNode);
+    }
+    else if (newNode->weight > root->weight) {
+        root->right = InsertElementIntoBST(root->right, newNode);
+    }
+
+    return root;
+}
+
+
+
+/******************************************************************************
+  * Function    : printPreOrder
+  * Description : prints the bst in from the root node to the left and then to the right
+  * Parameters  :
+  *
+  * Returns     :
+ *****************************************************************************/
+void printBst(Parcel* root)
+{
+    if (root == NULL)
+        return;
+
+    // Visit Node
+
+    printf("Country: %s , Weight: %d , Valuation: %f", root->country, root->weight, root->valuation);
+
+    // Traverse left subtree
+    printPreOrder(root->left);
+
+    // Traverse right subtree
+    printPreOrder(root->right);
+
+
 }

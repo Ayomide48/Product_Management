@@ -20,3 +20,19 @@ unsigned long createHash(unsigned char* str)
     return hash % HASHTABLE_SIZE;
 }
 
+/******************************************************************************
+ * Function    : initializeHashTable
+ * Description : initializes the table
+ * Parameters  :
+ *
+ * Returns     :
+ *****************************************************************************/
+
+void initializeHashTable(void) {
+	for (int i = 0; i < HASHTABLE_SIZE; i++) {
+		hashTable[i] = NULL;
+	}
+}
+
+
+

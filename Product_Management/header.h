@@ -37,6 +37,14 @@ void printMenu();
 
 Parcel* hashTable[HASHTABLE_SIZE];
 
+
 unsigned long createHash(unsigned char* str);
+struct Parcel* node;
+
+// Function Prototypes
+InitializeNode(char* country, int weight, int valuation);
+Parcel* insertNode(Parcel* root, Parcel* newNode);
+void initializeHashTable(void);
+void printBst(Parcel* root);
 
 #endif
