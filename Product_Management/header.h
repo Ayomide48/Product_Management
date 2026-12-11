@@ -42,9 +42,18 @@ unsigned long createHash(unsigned char* str);
 struct Parcel* node;
 
 // Function Prototypes
-InitializeNode(char* country, int weight, int valuation);
+Parcel* InitializeNode(char* country, int weight, int valuation);
 Parcel* insertNode(Parcel* root, Parcel* newNode);
 void initializeHashTable(void);
 void printBst(Parcel* root);
+
+void searchCountry(Parcel* root, char country);
+Parcel* displayHigherWeight();
+Parcel* displayLowerWeight();
+Parcel* findLightest();
+Parcel* findHeaviest();
+int calculateTotals();
+Parcel* findCheapest();
+Parcel* findMostExpensive();
 
 #endif

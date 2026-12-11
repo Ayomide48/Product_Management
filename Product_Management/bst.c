@@ -17,7 +17,7 @@
 	*
 	* Returns     : newNode
    *****************************************************************************/
-InitializeNode(char* country, int weight, int valuation) {
+Parcel* InitializeNode(char* country, int weight, int valuation) {
 	struct Parcel* newNode = malloc(sizeof(struct Parcel));
 
 	if (newNode == NULL) {
@@ -82,13 +82,42 @@ void printBst(Parcel* root)
 
     // Visit Node
 
-    printf("Country: %s , Weight: %d , Valuation: %f", root->country, root->weight, root->valuation);
+    printf("Country: %s , Weight: %d , Valuation: %f", 
+		root->country, root->weight, root->valuation);
 
     // Traverse left subtree
-    printPreOrder(root->left);
+    printBst(root->left);
 
     // Traverse right subtree
-    printPreOrder(root->right);
+    printBst(root->right);
 
 
+}
+
+
+/******************************************************************************
+  * Function    : searchCountry
+  * Description : searches country in the bst and returns the node if found
+  * Parameters  : Parcel* root, char country
+  *
+  * Returns     : retuns the node if found else returns NULL
+ *****************************************************************************/
+void searchCountry(Parcel* root, char* country) 
+{
+	printf("Searching for country: %s...\n", country);
+    if (root == NULL) {
+        return;
+    }
+
+    if (strcmp(root->country, country) == 0) {
+        printf("Weight: %d, Valuation: %f", root->weight, root->valuation);
+    }
+
+    // Traverse left subtree
+    searchCountry(root->left, country);
+
+    // Traverse right subtree
+    searchCountry(root->right, country);
+
+	
 }
