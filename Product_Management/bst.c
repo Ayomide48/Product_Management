@@ -118,6 +118,5 @@ void searchCountry(Parcel* root, char* country)
 
     // Traverse right subtree
     searchCountry(root->right, country);
-
-	
+		
 }
