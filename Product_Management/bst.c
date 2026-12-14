@@ -163,3 +163,90 @@ void calculateTotals(Parcel* root, char* country,
     calculateTotals(root->right, country,
         totalWeight, totalValue);
 }
+/******************************************************************************
+ * Function : findCheapest
+ * Description : finds the cheapest parcel for a selected country
+ * Parameters : Parcel* root, char* country
+ * Returns : pointer to cheapest parcel, or NULL
+ *****************************************************************************/
+Parcel* findCheapest(Parcel* root, char* country)
+{
+    if (root == NULL)
+    {
+        return NULL;
+    }
+
+    Parcel* cheapest = NULL;
+
+    // Check current parcel
+    if (strcmp(root->country, country) == 0)
+    {
+        cheapest = root;
+    }
+
+    // Search left subtree
+    Parcel* left = findCheapest(root->left, country);
+
+    if (left != NULL &&
+        (cheapest == NULL ||
+            left->valuation < cheapest->valuation))
+    {
+        cheapest = left;
+    }
+
+    // Search right subtree
+    Parcel* right = findCheapest(root->right, country);
+
+    if (right != NULL &&
+        (cheapest == NULL ||
+            right->valuation < cheapest->valuation))
+    {
+        cheapest = right;
+    }
+
+    return cheapest;
+}
+
+/******************************************************************************
+ * Function : findMostExpensive
+ * Description : finds the most expensive parcel for a country
+ * Parameters : Parcel* root, char* country
+ * Returns : pointer to most expensive parcel, or NULL
+ *****************************************************************************/
+Parcel* findMostExpensive(Parcel* root, char* country)
+{
+    if (root == NULL)
+    {
+        return NULL;
+    }
+
+    Parcel* mostExpensive = NULL;
+
+    // Check current parcel
+    if (strcmp(root->country, country) == 0)
+    {
+        mostExpensive = root;
+    }
+
+    // Search left subtree
+    Parcel* left = findMostExpensive(root->left, country);
+
+    if (left != NULL &&
+        (mostExpensive == NULL ||
+            left->valuation > mostExpensive->valuation))
+    {
+        mostExpensive = left;
+    }
+
+    // Search right subtree
+    Parcel* right = findMostExpensive(root->right, country);
+
+    if (right != NULL &&
+        (mostExpensive == NULL ||
+            right->valuation > mostExpensive->valuation))
+    {
+        mostExpensive = right;
+    }
+
+    return mostExpensive;
+}
