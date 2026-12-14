@@ -59,8 +59,8 @@ void calculateTotals(Parcel* root, char* country,
 Parcel* displayHigherWeight();
 Parcel* displayLowerWeight();
 
-Parcel* findLightest();
-Parcel* findHeaviest();
+Parcel* findLightest(Parcel* root, char* country);
+Parcel* findHeaviest(Parcel* root, char* country);
 
 Parcel* findCheapest(Parcel* root, char* country);
 Parcel* findMostExpensive(Parcel* root, char* country);

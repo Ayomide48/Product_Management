@@ -182,6 +182,38 @@ int main(void)
         }
 
     }
+    else if (choice == 5)
+    {
+        printf("\nEnter country name: ");
+        scanf(" %99[^\n]", country);
+
+        // Find the correct hash table bucket
+        unsigned long index =
+            createHash((unsigned char*)country);
+
+        Parcel* root = hashTable[index];
+
+        // Find lightest and heaviest parcels
+        Parcel* lightest = findLightest(root, country);
+        Parcel* heaviest = findHeaviest(root, country);
+
+        if (lightest == NULL || heaviest == NULL)
+        {
+            printf("\nNo parcels found for %s.\n", country);
+        }
+        else
+        {
+            printf("\nCountry: %s\n", country);
+
+            printf("\nLightest Parcel:\n");
+            printf("Weight: %d\n", lightest->weight);
+            printf("Valuation: %.2f\n", lightest->valuation);
+
+            printf("\nHeaviest Parcel:\n");
+            printf("Weight: %d\n", heaviest->weight);
+            printf("Valuation: %.2f\n", heaviest->valuation);
+        }
+    }
     // Free memory allocated for all BSTs
     for (int i = 0; i < HASHTABLE_SIZE; i++)
     {

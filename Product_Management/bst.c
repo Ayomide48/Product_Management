@@ -276,3 +276,81 @@ void freeTree(Parcel* root)
     // Free the parcel node
     free(root);
 }
+
+/******************************************************************************
+ * Function : findLightest
+ * Description : finds the lightest parcel for a selected country
+ * Parameters : Parcel* root, char* country
+ * Returns : pointer to lightest parcel or NULL
+ *****************************************************************************/
+Parcel* findLightest(Parcel* root, char* country)
+{
+    if (root == NULL)
+    {
+        return NULL;
+    }
+
+    Parcel* lightest = NULL;
+
+    if (strcmp(root->country, country) == 0)
+    {
+        lightest = root;
+    }
+
+    Parcel* left = findLightest(root->left, country);
+
+    if (left != NULL &&
+        (lightest == NULL || left->weight < lightest->weight))
+    {
+        lightest = left;
+    }
+
+    Parcel* right = findLightest(root->right, country);
+
+    if (right != NULL &&
+        (lightest == NULL || right->weight < lightest->weight))
+    {
+        lightest = right;
+    }
+
+    return lightest;
+}
+
+/******************************************************************************
+ * Function : findHeaviest
+ * Description : finds the heaviest parcel for a selected country
+ * Parameters : Parcel* root, char* country
+ * Returns : pointer to heaviest parcel or NULL
+ *****************************************************************************/
+Parcel* findHeaviest(Parcel* root, char* country)
+{
+    if (root == NULL)
+    {
+        return NULL;
+    }
+
+    Parcel* heaviest = NULL;
+
+    if (strcmp(root->country, country) == 0)
+    {
+        heaviest = root;
+    }
+
+    Parcel* left = findHeaviest(root->left, country);
+
+    if (left != NULL &&
+        (heaviest == NULL || left->weight > heaviest->weight))
+    {
+        heaviest = left;
+    }
+
+    Parcel* right = findHeaviest(root->right, country);
+
+    if (right != NULL &&
+        (heaviest == NULL || right->weight > heaviest->weight))
+    {
+        heaviest = right;
+    }
+
+    return heaviest;
+}
