@@ -123,11 +123,24 @@ int main(void)
 
     printf("--------- Welcome ---------\n");
 
+    do
+    {
+        printMenu();
 
-    printMenu();
+        printf("\nEnter your choice: ");
 
-    printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+        if (scanf("%d", &choice) != 1)
+        {
+            printf("Invalid input. Please enter a number.\n");
+
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+            {
+            }
+
+            choice = 0;
+            continue;
+        }
     if (choice == 1)
     {
         printf("\nEnter country name: ");
@@ -271,11 +284,23 @@ int main(void)
             printf("Valuation: %.2f\n", heaviest->valuation);
         }
     }
-    // Free memory allocated for all BSTs
-    for (int i = 0; i < HASHTABLE_SIZE; i++)
+
+    else if (choice == 6)
     {
-        freeTree(hashTable[i]);
+        printf("\nExiting application. Goodbye!\n");
+    }
+    else
+    {
+        printf("\nInvalid option. Please choose 1-6.\n");
     }
 
-    return 0;
+} while (choice != 6);
+
+// Free memory allocated for all BSTs
+    for (int i = 0; i < HASHTABLE_SIZE; i++)
+    {
+    freeTree(hashTable[i]);
+    }
+
+return 0;
 }
