@@ -104,7 +104,25 @@ int main(void)
     // Initialize all buckets to NULL
     initializeHashTable(hashTable);
 
+    // Load all parcels into the hash table
+    int count = loadParcels(hashTable);
+
+    if (count <= 0)
+    {
+        printf("Error: No parcels were loaded.\n");
+
+        for (int i = 0; i < HASHTABLE_SIZE; i++)
+        {
+            freeTree(hashTable[i]);
+        }
+
+        return 1;
+    }
+
+    printf("Successfully loaded %d parcels.\n", count);
+
     printf("--------- Welcome ---------\n");
+
 
     printMenu();
 
@@ -119,13 +137,9 @@ int main(void)
         printf("Enter country name: ");
         scanf(" %99[^\n]", country);
 
-        Parcel* root = loadParcels();
+        unsigned long index = createHash((unsigned char*)country);
 
-        if (root == NULL)
-        {
-            printf("No parcel data loaded.\n");
-            return 1;
-        }
+        Parcel* root = hashTable[index];
 
         calculateTotals(root, country,
             &totalWeight, &totalValue);
@@ -133,7 +147,7 @@ int main(void)
         printf("\nCountry: %s\n", country);
         printf("Total Weight: %d\n", totalWeight);
         printf("Total Valuation: %.2f\n", totalValue);
-        freeTree(root);
+        
     }
     else if (choice == 4)
     {
@@ -142,13 +156,10 @@ int main(void)
         printf("\nEnter country name: ");
         scanf(" %99[^\n]", country);
 
-        Parcel* root = loadParcels();
+        unsigned long index = createHash((unsigned char*)country);
 
-        if (root == NULL)
-        {
-            printf("No parcel data loaded.\n");
-            return 1;
-        }
+        Parcel* root = hashTable[index];
+
 
         Parcel* cheapest = findCheapest(root, country);
         Parcel* expensive = findMostExpensive(root, country);
@@ -170,7 +181,11 @@ int main(void)
             printf("Valuation: %.2f\n", expensive->valuation);
         }
 
-		freeTree(root);
+    }
+    // Free memory allocated for all BSTs
+    for (int i = 0; i < HASHTABLE_SIZE; i++)
+    {
+        freeTree(hashTable[i]);
     }
 
     return 0;

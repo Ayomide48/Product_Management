@@ -34,7 +34,7 @@ typedef struct Parcel
 
 // Main functions
 void printMenu(void);
-Parcel* loadParcels(void);
+int loadParcels(Parcel* hashTable[]);
 
 // Hash table functions
 
