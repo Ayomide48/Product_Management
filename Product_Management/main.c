@@ -128,8 +128,65 @@ int main(void)
 
     printf("\nEnter your choice: ");
     scanf("%d", &choice);
+    if (choice == 1)
+    {
+        printf("\nEnter country name: ");
+        scanf(" %99[^\n]", country);
 
-    if (choice == 3)
+        unsigned long index =
+            createHash((unsigned char*)country);
+
+        Parcel* root = hashTable[index];
+
+        printf("\nParcels for %s:\n", country);
+
+        searchCountry(root, country);
+    }
+    else if (choice == 2)
+    {
+        int weight;
+        int direction;
+
+        printf("\nEnter country name: ");
+        scanf(" %99[^\n]", country);
+
+        printf("Enter weight: ");
+        scanf("%d", &weight);
+
+        printf("\nChoose search direction:\n");
+        printf("1. Parcels heavier than %d\n", weight);
+        printf("2. Parcels lighter than %d\n", weight);
+        printf("Enter choice: ");
+        scanf("%d", &direction);
+
+        if (direction != 1 && direction != 2)
+        {
+            printf("Invalid direction selected.\n");
+        }
+        else
+        {
+            unsigned long index =
+                createHash((unsigned char*)country);
+
+            Parcel* root = hashTable[index];
+
+            bool higher = (direction == 1);
+
+            int matches = searchByWeight(
+                root, country, weight, higher);
+
+            if (matches == 0)
+            {
+                printf("\nNo matching parcels found.\n");
+            }
+            else
+            {
+                printf("\nTotal matching parcels: %d\n", matches);
+            }
+        }
+    }
+
+    else if (choice == 3)
     {
         int totalWeight = 0;
         float totalValue = 0.0f;

@@ -354,3 +354,44 @@ Parcel* findHeaviest(Parcel* root, char* country)
 
     return heaviest;
 }
+
+/******************************************************************************
+ * Function : searchByWeight
+ * Description : displays parcels above or below a specified weight
+ *               for a selected country
+ * Parameters : root, country, weight, higher
+ * Returns : number of matching parcels
+ *****************************************************************************/
+int searchByWeight(Parcel* root, char* country,
+    int weight, bool higher)
+{
+    if (root == NULL)
+    {
+        return 0;
+    }
+
+    int count = 0;
+
+    // Check current parcel
+    if (strcmp(root->country, country) == 0)
+    {
+        if ((higher && root->weight > weight) ||
+            (!higher && root->weight < weight))
+        {
+            printf("Weight: %d, Valuation: %.2f\n",
+                root->weight, root->valuation);
+
+            count++;
+        }
+    }
+
+    // Search left subtree
+    count += searchByWeight(root->left, country,
+        weight, higher);
+
+    // Search right subtree
+    count += searchByWeight(root->right, country,
+        weight, higher);
+
+    return count;
+}

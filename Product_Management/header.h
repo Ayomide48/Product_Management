@@ -51,9 +51,10 @@ void printBst(Parcel* root);
 
 void searchCountry(Parcel* root, char* country);
 
-// Ammaar's contribution: Option 3
+
 void calculateTotals(Parcel* root, char* country,
     int* totalWeight, float* totalValue);
+
 
 // Other planned functions
 Parcel* displayHigherWeight();
@@ -66,5 +67,8 @@ Parcel* findCheapest(Parcel* root, char* country);
 Parcel* findMostExpensive(Parcel* root, char* country);
 
 void freeTree(Parcel* root);
+
+int searchByWeight(Parcel* root, char* country,
+    int weight, bool higher);
 
 #endif
