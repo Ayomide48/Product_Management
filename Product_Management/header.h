@@ -62,7 +62,9 @@ Parcel* displayLowerWeight();
 Parcel* findLightest();
 Parcel* findHeaviest();
 
-Parcel* findCheapest();
-Parcel* findMostExpensive();
+Parcel* findCheapest(Parcel* root, char* country);
+Parcel* findMostExpensive(Parcel* root, char* country);
+
+void freeTree(Parcel* root);
 
 #endif

@@ -250,3 +250,29 @@ Parcel* findMostExpensive(Parcel* root, char* country)
 
     return mostExpensive;
 }
+
+/******************************************************************************
+ * Function : freeTree
+ * Description : frees all dynamically allocated memory in the BST
+ * Parameters : Parcel* root
+ * Returns : void
+ *****************************************************************************/
+void freeTree(Parcel* root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+
+    // Free the left subtree
+    freeTree(root->left);
+
+    // Free the right subtree
+    freeTree(root->right);
+
+    // Free dynamically allocated country name
+    free(root->country);
+
+    // Free the parcel node
+    free(root);
+}

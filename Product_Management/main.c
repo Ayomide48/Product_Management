@@ -115,6 +115,42 @@ int main(void)
         printf("\nCountry: %s\n", country);
         printf("Total Weight: %d\n", totalWeight);
         printf("Total Valuation: %.2f\n", totalValue);
+        freeTree(root);
+    }
+    else if (choice == 4)
+    {
+        char country[100];
+
+        printf("\nEnter country name: ");
+        scanf(" %99[^\n]", country);
+
+        Parcel* root = loadParcels();
+
+        if (root == NULL)
+        {
+            printf("No parcel data loaded.\n");
+            return 1;
+        }
+
+        Parcel* cheapest = findCheapest(root, country);
+        Parcel* expensive = findMostExpensive(root, country);
+
+        if (cheapest == NULL || expensive == NULL)
+        {
+            printf("\nNo parcels found for %s.\n", country);
+        }
+        else
+        {
+            printf("\nCountry: %s\n", country);
+
+            printf("\nCheapest Parcel:\n");
+            printf("Weight: %d\n", cheapest->weight);
+            printf("Valuation: %.2f\n", cheapest->valuation);
+
+            printf("\nMost Expensive Parcel:\n");
+            printf("Weight: %d\n", expensive->weight);
+            printf("Valuation: %.2f\n", expensive->valuation);
+        }
     }
 
     return 0;
