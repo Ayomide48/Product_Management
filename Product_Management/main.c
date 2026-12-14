@@ -151,6 +151,8 @@ int main(void)
             printf("Weight: %d\n", expensive->weight);
             printf("Valuation: %.2f\n", expensive->valuation);
         }
+
+		freeTree(root);
     }
 
     return 0;
