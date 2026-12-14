@@ -38,21 +38,27 @@ void printMenu()
  *
  * Returns : root of the BST
  *****************************************************************************/
-Parcel* loadParcels(void)
+ /******************************************************************************
+  * Function : loadParcels
+  * Description : reads parcel data and inserts parcels into
+  *               the correct hash table bucket
+  * Parameters : Parcel* hashTable[]
+  * Returns : number of parcels loaded
+  *****************************************************************************/
+int loadParcels(Parcel* hashTable[])
 {
     FILE* file = fopen("couriers.txt", "r");
 
     if (file == NULL)
     {
         printf("Error: Cannot open couriers.txt\n");
-        return NULL;
+        return -1;
     }
-
-    Parcel* root = NULL;
 
     char country[100];
     int weight;
     float valuation;
+    int count = 0;
 
     while (fscanf(file, " %99[^,],%d,%f",
         country, &weight, &valuation) == 3)
@@ -63,15 +69,21 @@ Parcel* loadParcels(void)
         if (newNode == NULL)
         {
             fclose(file);
-            return root;
+            return -1;
         }
 
-        root = insertNode(root, newNode);
+        unsigned long index =
+            createHash((unsigned char*)country);
+
+        hashTable[index] =
+            insertNode(hashTable[index], newNode);
+
+        count++;
     }
 
     fclose(file);
 
-    return root;
+    return count;
 }
 
 /******************************************************************************
@@ -85,6 +97,12 @@ int main(void)
 {
     int choice;
     char country[100];
+
+    // Create 127 hash table buckets
+    Parcel* hashTable[HASHTABLE_SIZE];
+
+    // Initialize all buckets to NULL
+    initializeHashTable(hashTable);
 
     printf("--------- Welcome ---------\n");
 

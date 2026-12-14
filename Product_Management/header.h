@@ -37,10 +37,10 @@ void printMenu(void);
 Parcel* loadParcels(void);
 
 // Hash table functions
-extern Parcel* hashTable[HASHTABLE_SIZE];
 
 unsigned long createHash(unsigned char* str);
-void initializeHashTable(void);
+void initializeHashTable(Parcel* hashTable[]);
+
 
 // Binary Search Tree functions
 Parcel* InitializeNode(char* country, int weight, float valuation);
