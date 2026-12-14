@@ -1,35 +1,121 @@
-/* File Name   : main.c
+/* File Name : main.c
  * Group Project: Product and Courier Management System
- * Course      : SENG1050 – DATA STRUCTURES 
- * Description : USE TREE DATA STRUCTURE TO MANAGE VARIOUS PRODUCT AND DISPLAY OUTPUT BASED ON
-SPECIFIC REQUIREMENTS
+ * Course : SENG1050 - DATA STRUCTURES
+ * Description : USE TREE DATA STRUCTURE TO MANAGE VARIOUS
+ * PRODUCT AND DISPLAY OUTPUT BASED ON SPECIFIC REQUIREMENTS
  *
- * Author      : Muhammed Ammar and Ayomide Akinyimika
- * Date        : 11 December 2026
-  *****************************************************************************/
-
+ * Author : Muhammed Ammar and Ayomide Akinyimika
+ * Date : 11 December 2026
+ *****************************************************************************/
 
 #include "header.h"
 
-
-  /******************************************************************************
-	* Function    : printMenu
-	* Description : prints the menu for the user to see
-	* Parameters  :
-	*
-	* Returns     :
-   *****************************************************************************/
-void printMenu() {
-	printf(
-		"Choose One option (1-6):\n"
-		"1. Enter country name and display all the parcels details:\n"
-		"2. Enter country and weight pair:\n"
-		" 3. Display the total parcel load and valuation for the country:\n"
-		"4. Enter the country name and display cheapest and most expensive parcel’s details\n"
-		"5. Enter the country name and display lightest and heaviest parcel for the country\n"
-		"6. Exit the application.");
+ /******************************************************************************
+  * Function : printMenu
+  * Description : prints the menu for the user to see
+  * Parameters :
+  *
+  * Returns :
+  *****************************************************************************/
+void printMenu()
+{
+    printf(
+        "Choose One option (1-6):\n"
+        "1. Enter country name and display all the parcels details:\n"
+        "2. Enter country and weight pair:\n"
+        "3. Display the total parcel load and valuation for the country:\n"
+        "4. Enter the country name and display cheapest and most expensive parcel's details\n"
+        "5. Enter the country name and display lightest and heaviest parcel for the country\n"
+        "6. Exit the application.\n"
+    );
 }
 
-int main(void) {
-	printf("-----------------------Welcome-----------------------");
+/******************************************************************************
+ * Function : loadParcels
+ * Description : reads parcel data from couriers.txt and inserts
+ *               the parcels into a Binary Search Tree
+ * Parameters : none
+ *
+ * Returns : root of the BST
+ *****************************************************************************/
+Parcel* loadParcels(void)
+{
+    FILE* file = fopen("couriers.txt", "r");
+
+    if (file == NULL)
+    {
+        printf("Error: Cannot open couriers.txt\n");
+        return NULL;
+    }
+
+    Parcel* root = NULL;
+
+    char country[100];
+    int weight;
+    float valuation;
+
+    while (fscanf(file, " %99[^,],%d,%f",
+        country, &weight, &valuation) == 3)
+    {
+        Parcel* newNode = InitializeNode(
+            country, weight, valuation);
+
+        if (newNode == NULL)
+        {
+            fclose(file);
+            return root;
+        }
+
+        root = insertNode(root, newNode);
+    }
+
+    fclose(file);
+
+    return root;
+}
+
+/******************************************************************************
+ * Function : main
+ * Description : displays menu and processes user selection
+ * Parameters : none
+ *
+ * Returns : 0 on successful execution
+ *****************************************************************************/
+int main(void)
+{
+    int choice;
+    char country[100];
+
+    printf("--------- Welcome ---------\n");
+
+    printMenu();
+
+    printf("\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    if (choice == 3)
+    {
+        int totalWeight = 0;
+        float totalValue = 0.0f;
+
+        printf("Enter country name: ");
+        scanf(" %99[^\n]", country);
+
+        Parcel* root = loadParcels();
+
+        if (root == NULL)
+        {
+            printf("No parcel data loaded.\n");
+            return 1;
+        }
+
+        calculateTotals(root, country,
+            &totalWeight, &totalValue);
+
+        printf("\nCountry: %s\n", country);
+        printf("Total Weight: %d\n", totalWeight);
+        printf("Total Valuation: %.2f\n", totalValue);
+    }
+
+    return 0;
 }

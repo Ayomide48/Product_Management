@@ -1,116 +1,127 @@
-/* File Name   : bst.c
+/* File Name : bst.c
  * Group Project: Product and Courier Management System
- * Course      : SENG1050 – DATA STRUCTURES
+ * Course : SENG1050 - DATA STRUCTURES
  * Description : contains functions related to binary tree search
  *
- * Author      : Muhammed Ammar and Ayomide Akinyimika
- * Date        : 11 December 2026
-  *****************************************************************************/
+ * Author : Muhammed Ammar and Ayomide Akinyimika
+ * Date : 11 December 2026
+ *****************************************************************************/
 
 #include "header.h"
 
+ /******************************************************************************
+  * Function : InitializeNode
+  * Description : initializes the node with the given values
+  * Parameters : char* country, int weight, float valuation
+  *
+  * Returns : newNode
+  *****************************************************************************/
+Parcel* InitializeNode(char* country, int weight, float valuation)
+{
+    Parcel* newNode = malloc(sizeof(Parcel));
 
-  /******************************************************************************
-	* Function    :InitializeNode
-	* Description : initializes the node with the given values
-	* Parameters  : char* country, int weight, int valuation
-	*
-	* Returns     : newNode
-   *****************************************************************************/
-Parcel* InitializeNode(char* country, int weight, int valuation) {
-	struct Parcel* newNode = malloc(sizeof(struct Parcel));
+    if (newNode == NULL)
+    {
+        printf("No Memory!\n");
+        exit(EXIT_FAILURE);
+    }
 
-	if (newNode == NULL) {
-		printf("No Memory!");
-		exit(EXIT_FAILURE);
-	}
-	//dynamically allocating the name field
-	newNode->country = malloc(strlen(country) + 1);
+    // Dynamically allocate memory for the country name
+    newNode->country = malloc(strlen(country) + 1);
 
+    if (newNode->country == NULL)
+    {
+        printf("Memory allocation failed\n");
+        free(newNode);
+        return NULL;
+    }
 
-	if ((newNode->country == NULL))
-	{
-		printf("Memory allocation failed\n");
-		free(newNode);
-		return NULL;
-	}
+    strcpy(newNode->country, country);
 
-	strcpy(newNode->country, country);
-	newNode->weight = weight;
-	newNode->valuation = valuation;
-	newNode->left = NULL;
-	newNode->right = NULL;
-	return newNode;
+    newNode->weight = weight;
+    newNode->valuation = valuation;
+
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
 }
 
 /******************************************************************************
-  * Function    :insertNode
-  * Description : inserts node in the bst based on weight
-  * Parameters  :
-  *
-  * Returns     :
+ * Function : insertNode
+ * Description : inserts a node into the BST based on weight
+ * Parameters : Parcel* root, Parcel* newNode
+ *
+ * Returns : root of the BST
  *****************************************************************************/
-Parcel* insertNode(Parcel* root, Parcel* newNode) {
-    if (root == NULL) { // This means your tree is empty, create a new node and treat it as root
+Parcel* insertNode(Parcel* root, Parcel* newNode)
+{
+    if (root == NULL)
+    {
         return newNode;
     }
 
-	//Check if you should insert the node to the left or right of the current node based on weight
-    if (newNode->weight < root->weight) {
-        root->left = insert(root->left, newNode);
+    // Insert smaller weights into the left subtree
+    if (newNode->weight < root->weight)
+    {
+        root->left = insertNode(root->left, newNode);
     }
-    else if (newNode->weight > root->weight) {
-        root->right = InsertElementIntoBST(root->right, newNode);
+
+    // Insert greater or equal weights into the right subtree
+    else if (newNode->weight >= root->weight)
+    {
+        root->right = insertNode(root->right, newNode);
     }
 
     return root;
 }
 
-
-
 /******************************************************************************
-  * Function    : printPreOrder
-  * Description : prints the bst in from the root node to the left and then to the right
-  * Parameters  :
-  *
-  * Returns     :
+ * Function : printBst
+ * Description : prints the BST using preorder traversal
+ * Parameters : Parcel* root
+ *
+ * Returns : void
  *****************************************************************************/
 void printBst(Parcel* root)
 {
     if (root == NULL)
+    {
         return;
+    }
 
-    // Visit Node
-
-    printf("Country: %s , Weight: %d , Valuation: %f", 
-		root->country, root->weight, root->valuation);
+    // Visit current node
+    printf("Country: %s, Weight: %d, Valuation: %.2f\n",
+        root->country,
+        root->weight,
+        root->valuation);
 
     // Traverse left subtree
     printBst(root->left);
 
     // Traverse right subtree
     printBst(root->right);
-
-
 }
 
-
 /******************************************************************************
-  * Function    : searchCountry
-  * Description : searches country in the bst and returns the node if found
-  * Parameters  : Parcel* root, char country
-  *
-  * Returns     : retuns the node if found else returns NULL
+ * Function : searchCountry
+ * Description : searches for parcels belonging to a country
+ * Parameters : Parcel* root, char* country
+ *
+ * Returns : void
  *****************************************************************************/
-void searchCountry(Parcel* root, char* country) 
+void searchCountry(Parcel* root, char* country)
 {
-	printf("Searching for country: %s...\n", country);
-    if (root == NULL) {
+    if (root == NULL)
+    {
         return;
     }
 
-    if (strcmp(root->country, country) == 0) {
-        printf("Weight: %d, Valuation: %f", root->weight, root->valuation);
+    if (strcmp(root->country, country) == 0)
+    {
+        printf("Weight: %d, Valuation: %.2f\n",
+            root->weight,
+            root->valuation);
     }
 
     // Traverse left subtree
@@ -118,5 +129,37 @@ void searchCountry(Parcel* root, char* country)
 
     // Traverse right subtree
     searchCountry(root->right, country);
-		
+}
+
+/******************************************************************************
+ * Function : calculateTotals
+ * Description : calculates the total weight and valuation
+ *               of all parcels belonging to a country
+ * Parameters : Parcel* root, char* country,
+ *              int* totalWeight, float* totalValue
+ *
+ * Returns : void
+ *****************************************************************************/
+void calculateTotals(Parcel* root, char* country,
+    int* totalWeight, float* totalValue)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+
+    // Check if the parcel belongs to the requested country
+    if (strcmp(root->country, country) == 0)
+    {
+        *totalWeight += root->weight;
+        *totalValue += root->valuation;
+    }
+
+    // Search the left subtree
+    calculateTotals(root->left, country,
+        totalWeight, totalValue);
+
+    // Search the right subtree
+    calculateTotals(root->right, country,
+        totalWeight, totalValue);
 }
