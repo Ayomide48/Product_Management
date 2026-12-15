@@ -1,38 +1,34 @@
-/* File Name   : hash-based.c
- * Group Project: Product and Courier Management System
- * Course      : SENG1050 – DATA STRUCTURES
- * Description : contains functions related to hashing
- *
- * Author      : Muhammed Ammar and Ayomide Akinyimika
- * Date        : 11 December 2026
-  *****************************************************************************/
-
 #include "header.h"
 
+/******************************************************************************
+ * Function : createHash
+ * Description : generates a hash index for a country name
+ * Parameters : unsigned char* str
+ * Returns : hash index between 0 and 126
+ *****************************************************************************/
 unsigned long createHash(unsigned char* str)
 {
     unsigned long hash = 5381;
     int c;
 
-    while (c = *str++)
-        hash = ((hash << 5) + hash) + c; /* hash * 33 + c */
+    while ((c = *str++) != 0)
+    {
+        hash = ((hash << 5) + hash) + c;
+    }
 
     return hash % HASHTABLE_SIZE;
 }
 
 /******************************************************************************
- * Function    : initializeHashTable
- * Description : initializes the table
- * Parameters  :
- *
- * Returns     :
+ * Function : initializeHashTable
+ * Description : initializes all 127 hash table buckets to NULL
+ * Parameters : Parcel* hashTable[]
+ * Returns : void
  *****************************************************************************/
-
-void initializeHashTable(void) {
-	for (int i = 0; i < HASHTABLE_SIZE; i++) {
-		hashTable[i] = NULL;
-	}
+void initializeHashTable(Parcel* hashTable[])
+{
+    for (int i = 0; i < HASHTABLE_SIZE; i++)
+    {
+        hashTable[i] = NULL;
+    }
 }
-
-
-
